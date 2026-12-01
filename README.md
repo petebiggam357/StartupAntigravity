@@ -1,11 +1,21 @@
-# Startup Antigravity — Ethical Venture OS
+<p align="center">
+  <img src="assets/banner.svg" alt="Startup Antigravity — Ethical Venture OS" width="100%" />
+</p>
 
-[![Cross-Platform CI](https://github.com/petebiggam357/StartupAntigravity/actions/workflows/ci.yml/badge.svg)](https://github.com/petebiggam357/StartupAntigravity/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/petebiggam357/StartupAntigravity?include_prereleases&color=10b981)](https://github.com/petebiggam357/StartupAntigravity/releases)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Startup%20Command%20Center-f59e0b)](https://petebiggam357.github.io/StartupAntigravity/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/petebiggam357/StartupAntigravity/releases"><img src="https://img.shields.io/github/v/release/petebiggam357/StartupAntigravity?include_prereleases&style=for-the-badge&color=10b981&label=version" alt="Latest Release" /></a>
+  <a href="#native-desktop--compiled-app-packages-no-terminal-required"><img src="https://img.shields.io/badge/platforms-Linux%20%E2%80%A2%20Windows%20%E2%80%A2%20macOS-34d399?style=for-the-badge" alt="Platforms" /></a>
+  <a href="https://petebiggam357.github.io/StartupAntigravity/"><img src="https://img.shields.io/badge/Live%20Demo-Startup%20Command%20Center-f59e0b?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://github.com/petebiggam357/StartupAntigravity/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/petebiggam357/StartupAntigravity/ci.yml?style=for-the-badge&label=CI" alt="Cross-Platform CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=for-the-badge" alt="License: MIT" /></a>
+</p>
 
-> **Install one Antigravity plugin, open an empty folder, and build a high-margin, ethically grounded, fundable company from scratch.**
+<p align="center">
+  <strong>Install one Antigravity plugin, open an empty folder, and build a high-margin, ethically grounded, fundable company from scratch.</strong><br/>
+  Desktop App (<code>.AppImage</code>, <code>.deb</code>, <code>.exe</code>, <code>.dmg</code>) • Local Web Studio • 30 MCP Tools • 20 Skills • 9 Advisors • 10 Languages • Zero Dependencies
+</p>
+
+---
 
 > **Independence & Attribution Notice:** **Startup Antigravity** is an **independent, community-built plugin** created by a **Previous Founder Institute Director, Current FI Mentor & Advisor, and Former Startup Grind Monterey Bay Chapter Director**. It is **not** an official product, endorsement, or release of Founder Institute (`fi.co`), VC Lab / Decile Group (`govclab.com`), Startup Grind (`startupgrind.com`), or Founders Guild (`foundersguild.org`). All referenced frameworks are independent educational adaptations inspired by those ecosystems.
 
