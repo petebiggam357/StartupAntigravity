@@ -74,6 +74,12 @@ def build_data_room(workspace: Path) -> dict[str, Any]:
     burn = metrics.get("monthlyBurnUsd", 0)
     runway = round(cash / burn, 1) if burn and burn > 0 else None
     ikpi = state.get("ikpi", {})
+    cap_saved = _load_json(ws / ".startup" / "cap_table.json", {})
+    cap_inp = cap_saved.get("inputs", {}) if isinstance(cap_saved, dict) else {}
+    cap_safe_raise = float(cap_inp.get("safe_raise_usd", 500000) or 500000)
+    cap_safe_cap = float(cap_inp.get("safe_cap_usd", 5000000) or 5000000)
+    cap_pool_pct = float(cap_inp.get("seed_option_pool_pct", 10) or 10)
+    cap_adv_pct = float(cap_inp.get("advisor_pct", 1.0) or 1.0)
 
     dr = ws / "data-room"
     d01 = dr / "01_Executive_Summary"
@@ -496,6 +502,22 @@ def build_data_room(workspace: Path) -> dict[str, Any]:
           <tbody id="fm-tbody"></tbody>
         </table>
       </div>
+      <div class="card" id="cap-table-waterfall">
+        <h2 style="margin:0 0 6px;font-size:18px;">Interactive Pre-Seed SAFE &amp; Option Pool Waterfall</h2>
+        <div class="slider-row">
+          <label>SAFE Raise: <strong id="dr-ct-raise-lbl">${cap_safe_raise:,.0f}</strong>
+            <input id="dr-ct-raise" type="range" min="100000" max="2000000" step="50000" value="{int(cap_safe_raise)}" oninput="renderPortalCapTable()" />
+          </label>
+          <label>Post-Money Cap: <strong id="dr-ct-cap-lbl">${cap_safe_cap:,.0f}</strong>
+            <input id="dr-ct-cap" type="range" min="2000000" max="15000000" step="250000" value="{int(cap_safe_cap)}" oninput="renderPortalCapTable()" />
+          </label>
+          <label>Option Pool: <strong id="dr-ct-pool-lbl">{cap_pool_pct:.0f}%</strong>
+            <input id="dr-ct-pool" type="range" min="5" max="20" step="1" value="{int(cap_pool_pct)}" oninput="renderPortalCapTable()" />
+          </label>
+        </div>
+        <div id="dr-ct-bar" style="display:flex;width:100%;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin:8px 0 10px;"></div>
+        <div id="dr-ct-summary" class="muted"></div>
+      </div>
     </section>
 
     <!-- TAB 4: PACT PIPELINE & PROOF -->
@@ -714,6 +736,33 @@ def build_data_room(workspace: Path) -> dict[str, Any]:
         'Month-12 Projected ARR: ' + fmtUsd(mrr * 12) + ' • Ending Cash: ' + fmtUsd(cash) + statusText;
     }}
 
+    function renderPortalCapTable() {{
+      const raiseEl = document.getElementById('dr-ct-raise');
+      const capEl = document.getElementById('dr-ct-cap');
+      const poolEl = document.getElementById('dr-ct-pool');
+      if (!raiseEl || !capEl || !poolEl) return;
+      const raiseUsd = Number(raiseEl.value || 500000);
+      const capUsd = Math.max(1, Number(capEl.value || 5000000));
+      const poolPct = Number(poolEl.value || 10);
+      const advPct = {cap_adv_pct};
+      document.getElementById('dr-ct-raise-lbl').textContent = fmtUsd(raiseUsd);
+      document.getElementById('dr-ct-cap-lbl').textContent = fmtUsd(capUsd);
+      document.getElementById('dr-ct-pool-lbl').textContent = poolPct.toFixed(0) + '%';
+      const safePct = Math.min(95, (raiseUsd / capUsd) * 100);
+      const foundersPct = Math.max(0, 100 - safePct - poolPct - advPct);
+      const segs = [
+        {{ name: 'Founders', pct: foundersPct, col: '#10b981' }},
+        {{ name: 'FAST Advisors', pct: advPct, col: '#f59e0b' }},
+        {{ name: 'SAFE Investors', pct: safePct, col: '#38bdf8' }},
+        {{ name: 'Option Pool', pct: poolPct, col: '#a855f7' }}
+      ];
+      document.getElementById('dr-ct-bar').innerHTML = segs.map(s =>
+        `<div title="${{s.name}}: ${{s.pct.toFixed(1)}}%" style="width:${{s.pct}}%;background:${{s.col}};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#020617;">${{s.pct >= 8 ? s.pct.toFixed(1) + '%' : ''}}</div>`
+      ).join('');
+      document.getElementById('dr-ct-summary').textContent =
+        'Founders: ' + foundersPct.toFixed(1) + '% • SAFE Investors: ' + safePct.toFixed(1) + '% • Option Pool: ' + poolPct.toFixed(0) + '% • FI FAST Advisors: ' + advPct.toFixed(2) + '% (Educational post-money SAFE estimate — confirm with startup counsel.)';
+    }}
+
     function applyDrLang(code) {{
       const L = DR_I18N[code] || DR_I18N.en;
       if (!L) return;
@@ -737,6 +786,7 @@ def build_data_room(workspace: Path) -> dict[str, Any]:
       if (sel && DR_I18N[saved]) {{ sel.value = saved; applyDrLang(saved); }}
       renderPortalSlide();
       renderFinancialModel();
+      renderPortalCapTable();
     }})();
   </script>
 </body>

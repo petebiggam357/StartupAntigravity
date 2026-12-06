@@ -25,6 +25,18 @@
 2. **VC Lab / Decile Group (`govclab.com`) Capital & Ethics Engine** — **Mensarius Oath** founder operating code baked into always-on guardrails, VC fund thesis reverse-engineering, **PACT-style** written commitment pipelines (for both Customer Paid Pilots and Investor Soft-Circles), and 60-second Monthly Investor Updates.
 3. **Rapid Ethical Profit Velocity** — *First Dollar in 7–14 Days*, 48-hour deploy-ready smoke-test landing pages with interactive ROI calculators, value-based pricing, `>= 75%` gross margin architecture, and Default-Alive discipline with **zero dark patterns**.
 
+### Visual Feature Tour
+
+| Startup Command Center (Live KPIs & What-If Simulator) | Visual Pitch Deck Editor (Zero JSON + PDF/Marp/PPTX) |
+| :---: | :---: |
+| ![Startup Command Center](docs/media/01-command-center.svg) | ![Visual Pitch Deck Editor](docs/media/02-pitch-deck-editor.svg) |
+
+| Browser Voice Pitch Rehearsal & 4-Exec War Room | Single-File Investor Portal & Cap Table Waterfall |
+| :---: | :---: |
+| ![Voice Rehearsal & War Room](docs/media/03-voice-rehearsal-war-room.svg) | ![Investor Portal & Cap Table Waterfall](docs/media/04-investor-portal-captable.svg) |
+
+> **Sharing with founders or your cohort?** Use the ready-to-paste, ethical [Community Launch Kit](docs/COMMUNITY_LAUNCH_KIT.md) (Show HN, FI Mentors/Alumni, LinkedIn, and Reddit) or export an offline **Mentor Review Packet** straight from the Local Web Studio.
+
 ---
 
 ## Table of Contents
@@ -73,11 +85,11 @@ Starting in **`v0.0.3-alpha`**, every GitHub Release includes **native compiled 
 
 | Platform | Package File | How to Run |
 | :--- | :--- | :--- |
-| **Linux (Portable)** | `StartupAntigravity-v0.5.0-beta-x86_64.AppImage` | `chmod +x StartupAntigravity-*.AppImage && ./StartupAntigravity-*.AppImage` (or double-click in Files) |
-| **Ubuntu / Pop!_OS / Debian** | `startup-antigravity_0.5.0-beta_all.deb` | `sudo apt install ./startup-antigravity_0.5.0-beta_all.deb` — adds **Startup Antigravity** to your COSMIC / GNOME app launcher + `startup-antigravity` CLI |
-| **macOS (Apple Silicon / Intel)** | `StartupAntigravity-v0.5.0-beta-macos-arm64.dmg` | Open `.dmg`, drag **Startup Antigravity.app** to **Applications**, and launch |
-| **Windows 10 & 11** | `StartupAntigravity-v0.5.0-beta-win64.exe` | Double-click `.exe` (installs plugin offline & creates `python3.exe` shim if missing) |
-| **Universal Plugin Archive** | `startup-antigravity-v0.5.0-beta.zip` | Unzip directly into your Antigravity plugins folder |
+| **Linux (Portable)** | `StartupAntigravity-v0.6.0-beta-x86_64.AppImage` | `chmod +x StartupAntigravity-*.AppImage && ./StartupAntigravity-*.AppImage` (or double-click in Files) |
+| **Ubuntu / Pop!_OS / Debian** | `startup-antigravity_0.6.0-beta_all.deb` | `sudo apt install ./startup-antigravity_0.6.0-beta_all.deb` — adds **Startup Antigravity** to your COSMIC / GNOME app launcher + `startup-antigravity` CLI |
+| **macOS (Apple Silicon / Intel)** | `StartupAntigravity-v0.6.0-beta-macos-arm64.dmg` | Open `.dmg`, drag **Startup Antigravity.app** to **Applications**, and launch |
+| **Windows 10 & 11** | `StartupAntigravity-v0.6.0-beta-win64.exe` | Double-click `.exe` (installs plugin offline & creates `python3.exe` shim if missing) |
+| **Universal Plugin Archive** | `startup-antigravity-v0.6.0-beta.zip` | Unzip directly into your Antigravity plugins folder |
 | **Integrity Checksums** | `SHA256SUMS.txt` | Verify with `sha256sum -c SHA256SUMS.txt` |
 
 **CLI mode** is also built into every native package:
@@ -315,10 +327,10 @@ cd "$env:USERPROFILE\.gemini\config\plugins\startup-antigravity"
 python3 -m unittest discover -s tests -v
 ```
 
-Expected result: **`Ran 46 tests ... OK`** (zero external dependencies). You can also smoke-test the GitHub Pages showcase locally via `python3 scripts/smoke_test_pages.py` (add `--playwright` if Playwright is installed).
+Expected result: **`Ran 47 tests ... OK`** (zero external dependencies). You can also smoke-test the GitHub Pages showcase locally via `python3 scripts/smoke_test_pages.py` (add `--playwright` if Playwright is installed).
 
 ### 2. Verify Inside Antigravity
-1. **Customizations > Plugins:** You should see **Startup Antigravity — Ethical Venture OS (`v0.5.0-beta`)** enabled with **20 skills**, **9 agents**, **1 rule file**, **4 hooks**, **10 languages**, and **1 MCP server**.
+1. **Customizations > Plugins:** You should see **Startup Antigravity — Ethical Venture OS (`v0.6.0-beta`)** enabled with **20 skills**, **9 agents**, **1 rule file**, **4 hooks**, **10 languages**, and **1 MCP server**.
 2. **Additional Options (`...`) > MCP Servers:** Confirm `startup-antigravity_startup-antigravity-os` shows as connected with **30 tools**.
 3. **Antigravity CLI (optional):**
    ```bash

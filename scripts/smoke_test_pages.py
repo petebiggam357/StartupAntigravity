@@ -65,8 +65,9 @@ def run_pages_smoke_test(site_dir: Path, use_playwright: bool = False) -> dict[s
     try:
         base = f"http://127.0.0.1:{port}"
         required_routes: list[tuple[str, list[str]]] = [
-            ("/index.html", ["Startup Antigravity", "demo/dashboard/index.html"]),
+            ("/index.html", ["Startup Antigravity", "banner.svg", "demo/dashboard/index.html"]),
             ("/logo.svg", ["<svg"]),
+            ("/banner.svg", ["<svg", "Startup Antigravity"]),
             ("/demo/dashboard/index.html", ["Command Center", "what-if-simulator"]),
             ("/demo/pitch-deck/index.html", ["<html"]),
             ("/demo/data-room/index.html", ["DR_I18N", "PORTAL_SLIDES", "renderFinancialModel", "Due-Diligence"]),

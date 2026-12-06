@@ -28,8 +28,10 @@ def build_site(out_dir: Path) -> dict[str, str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Copy logo SVG & load 10-language locales
+    # Copy logo & hero banner SVGs + load 10-language locales
     shutil.copy2(ROOT / "assets" / "logo.svg", out_dir / "logo.svg")
+    if (ROOT / "assets" / "banner.svg").exists():
+        shutil.copy2(ROOT / "assets" / "banner.svg", out_dir / "banner.svg")
     all_locales = json.loads((ROOT / "i18n" / "locales.json").read_text(encoding="utf-8"))
     locales_json = json.dumps(all_locales, ensure_ascii=False)
     lang_opts = "".join(
@@ -50,7 +52,7 @@ def build_site(out_dir: Path) -> dict[str, str]:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Startup Antigravity — Ethical Venture OS ({esc_tag})</title>
-  <meta name="description" content="Open-source Founder Operating System for Google Antigravity: 19 skills, 8 advisory subagents, 22 MCP tools, 48 resources, AI margin & x402 calculators, pitch deck engine, and native desktop installers." />
+  <meta name="description" content="Open-source Founder Operating System for Google Antigravity: 20 skills, 9 advisory subagents, 30 local MCP tools, 54+ resources, Voice Pitch Rehearsal, Cap Table &amp; SAFE Waterfall, Single-File Investor Portal, and native desktop installers." />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {{ --bg:#020617; --surface:#0f172a; --card:#111c33; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --emerald:#10b981; --amber:#f59e0b; }}
@@ -107,6 +109,7 @@ def build_site(out_dir: Path) -> dict[str, str]:
     </nav>
 
     <section class="hero">
+      <img src="banner.svg" alt="Startup Antigravity — Ethical Venture OS" style="width:100%;max-width:1040px;border-radius:16px;margin:0 auto 24px;display:block;border:1px solid var(--border);" />
       <span class="pill">Open Source • {esc_tag} • 10 Languages • Zero Dependencies</span>
       <h1 id="hero-title">The Ethical Venture OS for Google Antigravity</h1>
       <p class="sub">
@@ -141,8 +144,8 @@ def build_site(out_dir: Path) -> dict[str, str]:
           <span class="file">Researched ClaimPulse Pre-Seed deck with inline SVG charts, 2×2 quadrant, 3-min timer (T) &amp; PDF export</span>
         </a>
         <a class="dl-card" href="demo/data-room/index.html">
-          <span class="os">3. Investor Data Room Portal</span>
-          <span class="file">100% readiness VC Lab / FI diligence pack with PII-redacted customer proof</span>
+          <span class="os">3. 5-Tab Investor Data Room Portal</span>
+          <span class="file">Single-file HTML portal bundling 16:9 Pitch Deck, What-If Financial Model, Cap Table &amp; SAFE Waterfall, PII-redacted PACTs &amp; Q&amp;A</span>
         </a>
         <a class="dl-card" href="demo/landing/index.html">
           <span class="os">4. 48-Hour Smoke-Test Landing Page</span>
@@ -198,6 +201,14 @@ startup-antigravity --serve .</code></pre>
         <div class="card">
           <h3>Design, Cloud &amp; CFO Bridges</h3>
           <p>Seamless handoffs for Canva, Figma Slides, Replit Free-Tier Launchpad, QuickBooks Online CFO Copilot, Zapier (9,000+ apps), Dipity Studio &amp; Shelled AI.</p>
+        </div>
+        <div class="card">
+          <h3>Voice Rehearsal &amp; Mentor Reviews</h3>
+          <p>Live 3-minute Web Speech API pitch rehearsal with real-time WPM &amp; filler-word tracking, plus 1-file Mentor Review export/annotate/import round-trips.</p>
+        </div>
+        <div class="card">
+          <h3>Cap Table &amp; Cohort Portfolio</h3>
+          <p>Interactive Pre-Seed/Seed SAFE dilution, option-pool &amp; FAST advisor waterfall simulator, plus multi-startup Cohort Portfolio mode for FI Directors &amp; mentors.</p>
         </div>
         <div class="card">
           <h3>Hardened Safety Hooks</h3>

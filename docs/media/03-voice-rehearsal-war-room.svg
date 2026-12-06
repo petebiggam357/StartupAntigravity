@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Voice Pitch Rehearsal and 4-Exec War Room Preview">
+  <rect width="640" height="360" rx="14" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <rect x="0" y="0" width="640" height="38" rx="14" fill="#0f172a"/>
+  <circle cx="20" cy="19" r="5" fill="#f43f5e"/><circle cx="36" cy="19" r="5" fill="#f59e0b"/><circle cx="52" cy="19" r="5" fill="#10b981"/>
+  <text x="76" y="23" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#fbbf24">VOICE PITCH REHEARSAL STUDIO &amp; 4-EXEC WAR ROOM</text>
+  <!-- Voice Top -->
+  <rect x="20" y="54" width="190" height="76" rx="10" fill="#111c33" stroke="#1e293b"/>
+  <text x="34" y="75" font-family="system-ui,sans-serif" font-size="10" fill="#94a3b8">LIVE PACE (125–165 WPM)</text>
+  <text x="34" y="108" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#10b981">142 WPM</text>
+  <rect x="224" y="54" width="190" height="76" rx="10" fill="#111c33" stroke="#1e293b"/>
+  <text x="238" y="75" font-family="system-ui,sans-serif" font-size="10" fill="#94a3b8">FILLER &amp; BUZZWORDS</text>
+  <text x="238" y="108" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#f59e0b">1 / 0</text>
+  <rect x="428" y="54" width="192" height="76" rx="10" fill="#7f1d1d" stroke="#f43f5e"/>
+  <text x="442" y="75" font-family="system-ui,sans-serif" font-size="10" fill="#fecaca">3-MIN FI PITCH TIMER</text>
+  <text x="442" y="108" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#ffffff">02:18 LIVE</text>
+  <!-- War Room Presets -->
+  <rect x="20" y="146" width="600" height="194" rx="12" fill="#111c33" stroke="#1e293b"/>
+  <text x="36" y="172" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Autonomous 4-Executive War Room + Scenario Presets</text>
+  <rect x="36" y="184" width="144" height="26" rx="13" fill="#2b2109" stroke="#f59e0b"/><text x="108" y="201" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#fbbf24">Pricing Shock</text>
+  <rect x="190" y="184" width="144" height="26" rx="13" fill="#3f111d" stroke="#f43f5e"/><text x="262" y="201" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#fda4af">Runway Crunch</text>
+  <rect x="344" y="184" width="134" height="26" rx="13" fill="#0f2942" stroke="#38bdf8"/><text x="411" y="201" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#7dd3fc">Pivot Audit</text>
+  <rect x="36" y="222" width="276" height="48" rx="8" fill="#0f172a"/><text x="48" y="242" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#34d399">Lean CTO • PROTECT MARGIN</text><text x="48" y="259" font-family="system-ui,sans-serif" font-size="10" fill="#cbd5e1">Keep tiered AI routing &gt;= 80% gross margin.</text>
+  <rect x="326" y="222" width="278" height="48" rx="8" fill="#0f172a"/><text x="338" y="242" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#fbbf24">Fractional CFO • DEFAULT-ALIVE</text><text x="338" y="259" font-family="system-ui,sans-serif" font-size="10" fill="#cbd5e1">Annual prepay PACTs extend runway +5.2 mos.</text>
+  <rect x="36" y="278" width="276" height="48" rx="8" fill="#0f172a"/><text x="48" y="298" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#38bdf8">PMF Truth Auditor • HXC NICHE</text><text x="48" y="315" font-family="system-ui,sans-serif" font-size="10" fill="#cbd5e1">47% Very Disappointed in multi-chair clinics.</text>
+  <rect x="326" y="278" width="278" height="48" rx="8" fill="#0f172a"/><text x="338" y="298" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#c084fc">ExO Strategist • 6Ds INFLECTION</text><text x="338" y="315" font-family="system-ui,sans-serif" font-size="10" fill="#cbd5e1">Leverage AI price-performance curve now.</text>
+</svg>

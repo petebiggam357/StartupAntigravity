@@ -4,6 +4,17 @@ All notable changes to **Startup Antigravity — Ethical Venture OS** are docume
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.0-beta] - 2026-12-05
+
+Cap Table & SAFE Waterfall, Offline Mentor Review Round-Trip, 1-Click Deck Exports, Visual Tour & Headless E2E CI Gate for **Startup Antigravity — Ethical Venture OS**.
+
+### Added & Improved in 0.6.0-beta
+- **Interactive Cap Table & SAFE Dilution Waterfall (`launcher/studio_server.py` + `build_data_room.py`)**: Added a dedicated **Cap Table** tab (`GET /api/cap-table`, `POST /api/cap-table/simulate`) backed by deterministic `cap_table_model` math with FI FAST advisor presets, 3-stage ownership dilution waterfall bars (Pre-SAFE → Post-SAFE → Post-Seed + Option Pool), and 1-click workspace persistence synced into the Single-File Investor Data Room Portal.
+- **Offline Mentor Review Round-Trip (`launcher/mentor_review.py` + `launcher/studio_server.py`)**: Founders can export a standalone HTML Review Packet (`GET /api/mentor-review/export`) for FI mentors/advisors to annotate slides and riskiest assumptions offline and export a structured JSON review file that imports directly back into the Studio (`POST /api/mentor-review/import`, `GET /api/mentor-reviews`).
+- **1-Click Deck Exports in Visual Slide Editor (`GET /api/deck/export`)**: Added direct **Print / PDF**, **Export Marp `.md`**, and **Export `.pptx`** controls right in the browser Slide Editor toolbar.
+- **GitHub Pages Hero Showcase & Visual Feature Tour (`scripts/build_site.py`, `docs/media/*.svg`, `README.md`)**: Embedded the `xrpl-sweep`-style `assets/banner.svg` hero in GitHub Pages and added a 4-panel Visual Feature Tour + ethical Community Launch Kit ([`docs/COMMUNITY_LAUNCH_KIT.md`](docs/COMMUNITY_LAUNCH_KIT.md)).
+- **Headless Chromium E2E CI Gate (`.github/workflows/ci.yml`)**: Added an `e2e-browser-smoke` job running `scripts/smoke_test_pages.py --playwright` on every push and PR.
+
 ## [0.5.0-beta] - 2026-11-26
 
 Major Web Studio UX & Standalone Investor Portal leap for **Startup Antigravity — Ethical Venture OS**.

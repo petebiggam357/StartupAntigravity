@@ -795,6 +795,132 @@ console.log('NODE_JS_VERIFIED_OK');
                 )
                 self.assertIn("NODE_JS_VERIFIED_OK", node_res.stdout)
 
+    def test_v060_deck_exports_cap_table_mentor_review_and_launch_kit(self) -> None:
+        """Verify v0.6.0-beta deck exports, Cap Table & SAFE Waterfall, Mentor Review round-trip, visual tour & E2E CI."""
+        import threading
+        import urllib.error
+        import urllib.request
+        import xml.etree.ElementTree as ET
+
+        sys.path.insert(0, str(ROOT / "scripts"))
+        sys.path.insert(0, str(ROOT / "launcher"))
+        from generate_demo_workspace import generate_demo_workspace
+        from studio_server import create_studio_server
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp) / "v060_ws"
+            generate_demo_workspace(ws)
+            server = create_studio_server(ws, plugin_root=ROOT, port=0)
+            port = server.server_address[1]
+            t = threading.Thread(target=server.serve_forever, daemon=True)
+            t.start()
+            try:
+                base = f"http://127.0.0.1:{port}"
+                # 1. Verify Studio shell exposes new tabs & 1-click deck export buttons
+                with urllib.request.urlopen(f"{base}/") as r:
+                    shell_html = r.read().decode("utf-8")
+                    self.assertIn("exportDeckFormat('marp')", shell_html)
+                    self.assertIn("exportDeckFormat('pptx')", shell_html)
+                    self.assertIn("simulateCapTable", shell_html)
+                    self.assertIn("exportMentorReviewPacket", shell_html)
+
+                # 2. Verify Marp .md and HTML deck export endpoints
+                with urllib.request.urlopen(f"{base}/api/deck/export?format=marp") as r:
+                    self.assertEqual(r.status, 200)
+                    marp_md = r.read().decode("utf-8")
+                    self.assertIn("---", marp_md)
+                with urllib.request.urlopen(f"{base}/api/deck/export?format=html") as r:
+                    self.assertEqual(r.status, 200)
+                    self.assertIn("<html", r.read().decode("utf-8").lower())
+
+                # 3. Verify Cap Table & SAFE Waterfall simulate + save + Investor Portal embedding
+                ct_req = urllib.request.Request(
+                    f"{base}/api/cap-table/simulate",
+                    data=json.dumps({
+                        "founders": [{"name": "Founder 1", "pct": 50}, {"name": "Founder 2", "pct": 50}],
+                        "advisors": [{"name": "FI FAST Advisors", "pct": 1.0}],
+                        "founder_count": 2,
+                        "advisor_pct": 1.0,
+                        "safe_raise_usd": 500000,
+                        "safe_cap_usd": 5000000,
+                        "safe_type": "post_money",
+                        "seed_raise_usd": 2000000,
+                        "seed_pre_money_usd": 10000000,
+                        "seed_option_pool_pct": 10,
+                        "save": True,
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(ct_req) as r:
+                    ct_res = json.loads(r.read().decode("utf-8"))
+                    self.assertTrue(ct_res["ok"])
+                    self.assertEqual(ct_res["result"]["seedPostMoneyValuationUsd"], 12000000.0)
+                    self.assertTrue((ws / ".startup" / "cap_table.json").exists())
+                portal_html = (ws / "data-room" / "index.html").read_text(encoding="utf-8")
+                self.assertIn("cap-table-waterfall", portal_html)
+                self.assertIn("renderPortalCapTable", portal_html)
+
+                # 4. Verify Mentor Review Round-Trip (Export HTML -> Import JSON -> Load Reviews)
+                with urllib.request.urlopen(f"{base}/api/mentor-review/export") as r:
+                    packet_html = r.read().decode("utf-8")
+                    self.assertIn("Mentor Review Packet", packet_html)
+                    self.assertIn("exportReviewJson", packet_html)
+
+                # Reject invalid review JSON (missing reviewerName)
+                bad_rev = urllib.request.Request(
+                    f"{base}/api/mentor-review/import",
+                    data=json.dumps({"overallScore": 4.0}).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with self.assertRaises(urllib.error.HTTPError) as ctx:
+                    urllib.request.urlopen(bad_rev)
+                self.assertEqual(ctx.exception.code, 400)
+
+                # Accept valid review JSON
+                good_rev = urllib.request.Request(
+                    f"{base}/api/mentor-review/import",
+                    data=json.dumps({
+                        "companyName": "ClaimPulse",
+                        "reviewerName": "Alex Mentor",
+                        "reviewerRole": "FI Mentor",
+                        "overallScore": 4.2,
+                        "topActions": ["Close 3 paid pilot PACTs this week"],
+                        "slideComments": [{"slideIndex": 1, "status": "approved", "comment": "Sharp hook"}],
+                        "assumptionComments": [],
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(good_rev) as r:
+                    imp_res = json.loads(r.read().decode("utf-8"))
+                    self.assertTrue(imp_res["ok"])
+                    self.assertEqual(imp_res["totalReviews"], 1)
+
+                with urllib.request.urlopen(f"{base}/api/mentor-reviews") as r:
+                    rev_list = json.loads(r.read().decode("utf-8"))
+                    self.assertEqual(len(rev_list["reviews"]), 1)
+                    self.assertEqual(rev_list["reviews"][0]["reviewerName"], "Alex Mentor")
+            finally:
+                server.shutdown()
+                server.server_close()
+
+        # 5. Verify visual tour SVGs, Community Launch Kit, and Playwright CI gate
+        for svg_name in (
+            "01-command-center.svg",
+            "02-pitch-deck-editor.svg",
+            "03-voice-rehearsal-war-room.svg",
+            "04-investor-portal-captable.svg",
+        ):
+            svg_path = ROOT / "docs" / "media" / svg_name
+            self.assertTrue(svg_path.exists(), f"Missing {svg_name}")
+            ET.parse(svg_path)
+        self.assertTrue((ROOT / "docs" / "COMMUNITY_LAUNCH_KIT.md").exists())
+        ci_text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("e2e-browser-smoke", ci_text)
+        self.assertIn("--playwright", ci_text)
+
 
 if __name__ == "__main__":
     unittest.main()

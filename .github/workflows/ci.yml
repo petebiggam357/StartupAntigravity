@@ -33,3 +33,22 @@ jobs:
 
       - name: Smoke-test GitHub Pages showcase & live demo
         run: python scripts/smoke_test_pages.py
+
+  e2e-browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright & Chromium
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install chromium --with-deps
+
+      - name: Run headless Chromium E2E smoke test on GitHub Pages showcase & Investor Portal
+        run: python scripts/smoke_test_pages.py --playwright
