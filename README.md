@@ -31,9 +31,11 @@
 | :---: | :---: |
 | ![Startup Command Center](docs/media/01-command-center.svg) | ![Visual Pitch Deck Editor](docs/media/02-pitch-deck-editor.svg) |
 
-| Browser Voice Pitch Rehearsal & 4-Exec War Room | Single-File Investor Portal & Cap Table Waterfall |
+| Browser Voice Pitch Rehearsal, Teleprompter & 4-Exec War Room | Single-File Investor Portal & Cap Table Waterfall |
 | :---: | :---: |
 | ![Voice Rehearsal & War Room](docs/media/03-voice-rehearsal-war-room.svg) | ![Investor Portal & Cap Table Waterfall](docs/media/04-investor-portal-captable.svg) |
+
+> **Pitch Rehearsal Teleprompter:** Built directly into the Voice Coach tab — pick **1-min**, **3-min**, or **5-min** cadence presets, 1-click load your pitch deck speaker notes (or paste a custom script), adjust **scroll speed**, **text size**, **Auto-Fit Pace**, and optional **Mirror Mode**, with auto-sync to the live mic timer.
 
 > **Sharing with founders or your cohort?** Use the ready-to-paste, ethical [Community Launch Kit](docs/COMMUNITY_LAUNCH_KIT.md) (Show HN, FI Mentors/Alumni, LinkedIn, and Reddit) or export an offline **Mentor Review Packet** straight from the Local Web Studio.
 

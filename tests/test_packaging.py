@@ -779,6 +779,23 @@ sDom.document.getElementById('vc-transcript').value = 'Um we are building a revo
 vm.runInContext('updateLiveVoiceTelemetry();', sCtx);
 assert.strictEqual(sDom.els['vc-live-fillers'].textContent, '5');
 assert.strictEqual(sDom.els['vc-live-buzz'].textContent, '1');
+// Verify Teleprompter 1/3/5-min presets, speed/size controls, and script rendering
+vm.runInContext('setPitchDuration(60);', sCtx);
+assert.strictEqual(sDom.els['vc-timer'].textContent, '01:00');
+vm.runInContext('setPitchDuration(300);', sCtx);
+assert.strictEqual(sDom.els['vc-timer'].textContent, '05:00');
+sDom.document.getElementById('tp-speed').value = '65';
+sDom.document.getElementById('tp-size').value = '38';
+sDom.document.getElementById('tp-mirror').checked = true;
+vm.runInContext('updateTeleprompterSettings();', sCtx);
+assert.strictEqual(sDom.els['tp-speed-lbl'].textContent, '65 px/s');
+assert.strictEqual(sDom.els['tp-size-lbl'].textContent, '38px');
+assert.strictEqual(sDom.els['tp-display'].style.fontSize, '38px');
+assert.strictEqual(sDom.els['tp-display'].style.transform, 'scaleX(-1)');
+sDom.document.getElementById('tp-script').value = '[SLIDE 1: Hook]\\nWe cut dental claim denials below 3 percent with automated CDT scrubbing.';
+vm.runInContext('renderTeleprompterDisplay();', sCtx);
+assert.ok(sDom.els['tp-display'].innerHTML.includes('SLIDE 1: Hook'));
+assert.ok(sDom.els['tp-fit'].textContent.includes('words'));
 console.log('NODE_JS_VERIFIED_OK');
 """,
                     encoding="utf-8",
@@ -823,6 +840,12 @@ console.log('NODE_JS_VERIFIED_OK');
                     self.assertIn("exportDeckFormat('pptx')", shell_html)
                     self.assertIn("simulateCapTable", shell_html)
                     self.assertIn("exportMentorReviewPacket", shell_html)
+                    self.assertIn("setPitchDuration(60)", shell_html)
+                    self.assertIn("setPitchDuration(180)", shell_html)
+                    self.assertIn("setPitchDuration(300)", shell_html)
+                    self.assertIn("loadTeleprompterFromDeck", shell_html)
+                    self.assertIn("tp-speed", shell_html)
+                    self.assertIn("tp-size", shell_html)
 
                 # 2. Verify Marp .md and HTML deck export endpoints
                 with urllib.request.urlopen(f"{base}/api/deck/export?format=marp") as r:

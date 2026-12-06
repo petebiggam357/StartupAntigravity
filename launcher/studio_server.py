@@ -214,8 +214,11 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
 
     <div id="voice-panel" class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-        <h2 style="margin:0;">Browser Voice Pitch Rehearsal Studio &amp; VC Lab Partner Q&amp;A</h2>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <h2 style="margin:0;">Browser Voice Pitch Rehearsal Studio &amp; Teleprompter</h2>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button id="vc-dur-60" class="tab" onclick="setPitchDuration(60)">1 Min</button>
+          <button id="vc-dur-180" class="tab active" onclick="setPitchDuration(180)">3 Min</button>
+          <button id="vc-dur-300" class="tab" onclick="setPitchDuration(300)">5 Min</button>
           <span id="vc-status" class="pill" style="background:#1e293b;color:#94a3b8;">READY</span>
           <span id="vc-timer" class="pill" style="font-size:14px;padding:6px 12px;">03:00</span>
           <button id="vc-mic-btn" class="tab active" onclick="toggleVoiceMic()">Start 3-Min Mic Pitch</button>
@@ -224,13 +227,52 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
           <button class="tab" onclick="downloadReport('voice-coach-scorecard.md', lastVoiceMd)">Download .md</button>
         </div>
       </div>
+
+      <!-- Built-in Pitch Teleprompter -->
+      <div class="card" style="margin-bottom:14px;border-color:#1e3a3a;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="cat" style="color:var(--accent);">Pitch Teleprompter</span>
+            <span id="tp-fit" style="font-size:12px;color:var(--muted);">Load your deck notes or paste a script below.</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button class="tab" onclick="loadTeleprompterFromDeck()">Load Deck Script</button>
+            <button id="tp-play-btn" class="tab active" onclick="toggleTeleprompterScroll()">Play Scroll</button>
+            <button class="tab" onclick="resetTeleprompter()">Top</button>
+            <button class="tab" onclick="autoFitTeleprompterSpeed()" title="Match scroll speed to finish in selected 1/3/5 min slot">Auto-Fit Pace</button>
+            <button class="tab" onclick="toggleTeleprompterEditor()">Edit Script</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:4px 0;">
+          <label style="display:flex;align-items:center;gap:6px;">Speed: <strong id="tp-speed-lbl" style="color:var(--text);">42 px/s</strong>
+            <input id="tp-speed" type="range" min="12" max="140" value="42" oninput="updateTeleprompterSettings()" style="width:120px;" />
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;">Text Size: <strong id="tp-size-lbl" style="color:var(--text);">30px</strong>
+            <input id="tp-size" type="range" min="18" max="54" value="30" oninput="updateTeleprompterSettings()" style="width:120px;" />
+          </label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input id="tp-mirror" type="checkbox" onchange="updateTeleprompterSettings()" /> Mirror (Glass Rig)
+          </label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input id="tp-sync-mic" type="checkbox" checked /> Auto-Scroll with Mic
+          </label>
+        </div>
+        <div id="tp-script-wrap" style="display:none;margin-top:4px;">
+          <textarea id="tp-script" class="box" rows="5" style="margin:0;" oninput="renderTeleprompterDisplay()" placeholder="Paste your 1, 3, or 5-minute pitch script here, or click 'Load Deck Script' to pull every slide headline &amp; speaker note..."></textarea>
+        </div>
+        <div id="tp-stage" style="position:relative;height:230px;overflow-y:auto;background:#020617;border:1px solid var(--border);border-radius:10px;padding:70px 24px 140px;">
+          <div style="position:sticky;top:36px;height:0;border-top:2px solid rgba(16,185,129,0.45);pointer-events:none;z-index:2;"></div>
+          <div id="tp-display" style="font-size:30px;line-height:1.5;color:#f8fafc;white-space:pre-wrap;font-weight:600;transition:transform .15s;">Click "Load Deck Script" or "Edit Script" to rehearse your 1, 3, or 5-minute pitch with live cadence control.</div>
+        </div>
+      </div>
+
       <div class="grid" style="margin-bottom:14px;">
         <div class="card"><div class="cat">Live Pace (Target 125–165 WPM)</div><div id="vc-live-wpm" class="score-val">0 WPM</div><div id="vc-live-words" style="color:var(--muted);font-size:12px;">0 words • 0s elapsed</div></div>
         <div class="card"><div class="cat">Live Filler Words</div><div id="vc-live-fillers" class="score-val" style="color:var(--amber);">0</div><div id="vc-live-filler-list" style="color:var(--muted);font-size:12px;">um, uh, like, you know, basically...</div></div>
         <div class="card"><div class="cat">Live FI Buzzwords</div><div id="vc-live-buzz" class="score-val" style="color:#f43f5e;">0</div><div id="vc-live-buzz-list" style="color:var(--muted);font-size:12px;">Clean — zero empty superlatives</div></div>
       </div>
-      <textarea id="vc-transcript" class="box" rows="5" oninput="updateLiveVoiceTelemetry()" placeholder="Click 'Start 3-Min Mic Pitch' (Web Speech API) or paste your 3-minute FI pitch transcript here..."></textarea>
-      <div id="vc-results" style="color:var(--muted);">Speak or paste your pitch to track live WPM + filler words in real time, then pipe straight into <code>voice_pitch_coach</code> for Partner Q&amp;A.</div>
+      <textarea id="vc-transcript" class="box" rows="4" oninput="updateLiveVoiceTelemetry()" placeholder="Live mic transcript appears here (or paste your pitch transcript to analyze)..."></textarea>
+      <div id="vc-results" style="color:var(--muted);">Speak with the Teleprompter or paste your pitch to track live WPM + filler words, then pipe straight into <code>voice_pitch_coach</code> for Partner Q&amp;A.</div>
     </div>
 
     <div id="warroom-panel" class="panel">
@@ -441,7 +483,8 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
     let currentTab = 'dashboard';
     let allResources = [];
     let lastFp = null;
-    let recognition = null, vcStart = null, vcElapsedSec = null, vcTimerId = null;
+    let recognition = null, vcStart = null, vcElapsedSec = null, vcTimerId = null, vcDurationSec = 180;
+    let tpPlaying = false, tpRafId = null, tpLastTs = null;
     let lastVoiceMd = '', lastWarRoomMd = '', lastBoardMd = '';
     const THEME_PALETTE_KEYS = ['bg', 'surface', 'text', 'muted', 'accent', 'accent2', 'border'];
     const SPEECH_LOCALES = {{
@@ -933,7 +976,164 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
       if (blEl) blEl.textContent = buzzHits.length ? buzzHits.join(', ') : 'Clean — zero empty superlatives';
     }}
 
+    function _formatClock(sec) {{
+      const s = Math.max(0, Math.round(sec));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }}
+
+    function setPitchDuration(sec) {{
+      vcDurationSec = [60, 180, 300].includes(Number(sec)) ? Number(sec) : 180;
+      const mins = Math.round(vcDurationSec / 60);
+      for (const d of [60, 180, 300]) {{
+        const b = document.getElementById('vc-dur-' + d);
+        if (b) b.classList.toggle('active', d === vcDurationSec);
+      }}
+      if (!vcStart) {{
+        const tEl = document.getElementById('vc-timer');
+        if (tEl) {{ tEl.textContent = _formatClock(vcDurationSec); tEl.style.background = '#064e3b'; }}
+        const btn = document.getElementById('vc-mic-btn');
+        if (btn) btn.textContent = 'Start ' + mins + '-Min Mic Pitch';
+      }}
+      renderTeleprompterDisplay();
+    }}
+
+    function toggleTeleprompterEditor() {{
+      const wrap = document.getElementById('tp-script-wrap');
+      if (!wrap) return;
+      wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+    }}
+
+    function updateTeleprompterSettings() {{
+      const speed = Number(document.getElementById('tp-speed')?.value || 42);
+      const size = Number(document.getElementById('tp-size')?.value || 30);
+      const mirror = !!(document.getElementById('tp-mirror')?.checked);
+      const spLbl = document.getElementById('tp-speed-lbl');
+      const szLbl = document.getElementById('tp-size-lbl');
+      const disp = document.getElementById('tp-display');
+      if (spLbl) spLbl.textContent = speed + ' px/s';
+      if (szLbl) szLbl.textContent = size + 'px';
+      if (disp) {{
+        disp.style.fontSize = size + 'px';
+        disp.style.transform = mirror ? 'scaleX(-1)' : 'none';
+      }}
+    }}
+
+    function renderTeleprompterDisplay() {{
+      const txt = (document.getElementById('tp-script')?.value || '').trim();
+      const disp = document.getElementById('tp-display');
+      const fit = document.getElementById('tp-fit');
+      if (!txt) {{
+        if (disp) disp.textContent = 'Click "Load Deck Script" or "Edit Script" to rehearse your 1, 3, or 5-minute pitch with live cadence control.';
+        if (fit) fit.textContent = 'Target: ~' + Math.round((vcDurationSec / 60) * 140) + ' words for ' + Math.round(vcDurationSec / 60) + '-min pitch (140 WPM).';
+        return;
+      }}
+      if (disp) {{
+        disp.innerHTML = txt.split('\\n').map(line => {{
+          if (/^\\[SLIDE\\s+\\d+/i.test(line.trim())) {{
+            return '<div style="color:#f59e0b;font-size:0.65em;letter-spacing:.05em;margin-top:0.8em;text-transform:uppercase;">' + escHtml(line) + '</div>';
+          }}
+          return '<div>' + (line ? escHtml(line) : '&nbsp;') + '</div>';
+        }}).join('');
+      }}
+      const words = txt.split(/\\s+/).filter(Boolean).length;
+      const estSec = Math.round((words / 140) * 60);
+      const targetWords = Math.round((vcDurationSec / 60) * 140);
+      const mins = Math.round(vcDurationSec / 60);
+      const delta = estSec - vcDurationSec;
+      const verdict = Math.abs(delta) <= 15
+        ? 'Fits ' + mins + '-min slot!'
+        : (delta > 0 ? '~' + delta + 's over ' + mins + '-min target' : '~' + Math.abs(delta) + 's under ' + mins + '-min target');
+      if (fit) fit.textContent = words + ' words • ~' + _formatClock(estSec) + ' @ 140 WPM (target ~' + targetWords + 'w) — ' + verdict;
+    }}
+
+    async function loadTeleprompterFromDeck() {{
+      const fit = document.getElementById('tp-fit');
+      try {{
+        const r = await fetch('/api/deck');
+        const d = await r.json();
+        if (!d.ok || !d.deck || !Array.isArray(d.deck.slides)) {{
+          if (fit) fit.textContent = 'No pitch-deck/deck.json found — paste a custom script in Edit Script.';
+          return;
+        }}
+        const lines = d.deck.slides.map((s, i) => {{
+          const head = s.headline || ('Slide ' + (i + 1));
+          const notes = (s.notes || '').trim();
+          const bullets = Array.isArray(s.bullets)
+            ? s.bullets.map(b => typeof b === 'string' ? b : ((b.label ? b.label + ': ' : '') + (b.text || ''))).join(' ')
+            : '';
+          return '[SLIDE ' + (i + 1) + ': ' + head + ']\\n' + (notes || bullets || head);
+        }});
+        const ta = document.getElementById('tp-script');
+        if (ta) ta.value = lines.join('\\n\\n');
+        resetTeleprompter();
+        renderTeleprompterDisplay();
+        autoFitTeleprompterSpeed();
+      }} catch (e) {{
+        if (fit) fit.textContent = 'Could not load deck script: ' + e;
+      }}
+    }}
+
+    function autoFitTeleprompterSpeed() {{
+      const stage = document.getElementById('tp-stage');
+      const spEl = document.getElementById('tp-speed');
+      if (!stage || !spEl) return;
+      const scrollable = Math.max(0, (stage.scrollHeight || 0) - (stage.clientHeight || 0));
+      if (scrollable > 0 && vcDurationSec > 0) {{
+        const ideal = Math.max(12, Math.min(140, Math.round(scrollable / vcDurationSec)));
+        spEl.value = String(ideal);
+        updateTeleprompterSettings();
+      }}
+    }}
+
+    function _stopTeleprompter() {{
+      tpPlaying = false;
+      tpLastTs = null;
+      if (tpRafId && typeof cancelAnimationFrame === 'function') {{
+        cancelAnimationFrame(tpRafId);
+        tpRafId = null;
+      }}
+      const btn = document.getElementById('tp-play-btn');
+      if (btn) btn.textContent = 'Play Scroll';
+    }}
+
+    function _startTeleprompter() {{
+      if (tpPlaying) return;
+      tpPlaying = true;
+      tpLastTs = null;
+      const btn = document.getElementById('tp-play-btn');
+      if (btn) btn.textContent = 'Pause Scroll';
+      const step = (ts) => {{
+        if (!tpPlaying) return;
+        const stage = document.getElementById('tp-stage');
+        if (!stage) {{ _stopTeleprompter(); return; }}
+        if (tpLastTs !== null) {{
+          const dt = Math.min(0.1, (ts - tpLastTs) / 1000);
+          const speed = Number(document.getElementById('tp-speed')?.value || 42);
+          stage.scrollTop += speed * dt;
+          if (stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2) {{
+            _stopTeleprompter();
+            return;
+          }}
+        }}
+        tpLastTs = ts;
+        tpRafId = requestAnimationFrame(step);
+      }};
+      if (typeof requestAnimationFrame === 'function') tpRafId = requestAnimationFrame(step);
+    }}
+
+    function toggleTeleprompterScroll() {{
+      if (tpPlaying) _stopTeleprompter();
+      else _startTeleprompter();
+    }}
+
+    function resetTeleprompter() {{
+      _stopTeleprompter();
+      const stage = document.getElementById('tp-stage');
+      if (stage) stage.scrollTop = 0;
+    }}
+
     function _stopVoiceMic(shouldScore, statusText) {{
+      _stopTeleprompter();
       if (vcStart) {{
         vcElapsedSec = Math.max(1, Math.round((Date.now() - vcStart) / 1000));
         vcStart = null;
@@ -945,7 +1145,7 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
         try {{ activeRec.stop(); }} catch (e) {{}}
       }}
       const btn = document.getElementById('vc-mic-btn');
-      if (btn) btn.textContent = 'Start 3-Min Mic Pitch';
+      if (btn) btn.textContent = 'Start ' + Math.round(vcDurationSec / 60) + '-Min Mic Pitch';
       const st = document.getElementById('vc-status');
       if (st) {{
         st.textContent = statusText || (shouldScore ? 'SCORING' : 'READY');
@@ -958,10 +1158,11 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
 
     function resetVoiceRehearsal() {{
       _stopVoiceMic(false, 'READY');
+      resetTeleprompter();
       vcElapsedSec = null;
       document.getElementById('vc-transcript').value = '';
       const tEl = document.getElementById('vc-timer');
-      if (tEl) {{ tEl.textContent = '03:00'; tEl.style.background = '#064e3b'; }}
+      if (tEl) {{ tEl.textContent = _formatClock(vcDurationSec); tEl.style.background = '#064e3b'; }}
       updateLiveVoiceTelemetry();
     }}
 
@@ -984,11 +1185,14 @@ def render_studio_shell(workspace: Path, plugin_root: Path) -> str:
       vcElapsedSec = null;
       btn.textContent = 'Stop & Score Pitch';
       if (st) {{ st.textContent = 'LIVE REC'; st.style.background = '#7f1d1d'; st.style.color = '#fecaca'; }}
+      if (document.getElementById('tp-sync-mic')?.checked && (document.getElementById('tp-script')?.value || '').trim()) {{
+        _startTeleprompter();
+      }}
       vcTimerId = setInterval(() => {{
         if (!vcStart) return;
-        const rem = Math.max(0, 180 - Math.floor((Date.now() - vcStart) / 1000));
+        const rem = Math.max(0, vcDurationSec - Math.floor((Date.now() - vcStart) / 1000));
         const tEl = document.getElementById('vc-timer');
-        tEl.textContent = String(Math.floor(rem/60)).padStart(2,'0') + ':' + String(rem%60).padStart(2,'0');
+        tEl.textContent = _formatClock(rem);
         tEl.style.background = rem <= 15 ? '#7f1d1d' : (rem <= 30 ? '#78350f' : '#064e3b');
         updateLiveVoiceTelemetry();
         if (rem === 0) _stopVoiceMic(true, 'TIME UP');
